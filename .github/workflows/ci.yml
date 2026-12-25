@@ -26,7 +26,7 @@ jobs:
     uses: DragoAnt/.github/.github/workflows/dotnet-build.yml@main
     with:
       runs-on: ${{ matrix.os }}
-      version: 0.0.0-ci.${{ github.run_number }}
+      version: 9999.0.0-ci.${{ github.run_number }}
       coverage-threshold: 70
       pack: ${{ matrix.os == 'ubuntu-24.04' }}
 
