@@ -1,18 +1,24 @@
 # DragoAnt.System.Text.Json.Observer
 
-Mask or extract JSON values by property-path rules in a single streaming pass from `Utf8JsonReader` to `Utf8JsonWriter` — no deserialization, no DOM.
-
 [![CI](https://img.shields.io/github/actions/workflow/status/DragoAnt/Extensions.System.Text.Json/ci.yml?branch=main)](https://github.com/DragoAnt/Extensions.System.Text.Json/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/DragoAnt.System.Text.Json.Observer)](https://www.nuget.org/packages/DragoAnt.System.Text.Json.Observer)
 [![Downloads](https://img.shields.io/nuget/dt/DragoAnt.System.Text.Json.Observer)](https://www.nuget.org/packages/DragoAnt.System.Text.Json.Observer)
 [![License](https://img.shields.io/github/license/DragoAnt/Extensions.System.Text.Json)](https://github.com/DragoAnt/Extensions.System.Text.Json/blob/main/LICENSE)
 ![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0-512BD4)
 
+Mask or extract JSON values by property-path rules in a single streaming pass from `Utf8JsonReader` to `Utf8JsonWriter` — no deserialization, no DOM.
+
 ## In short
 
 - **What:** you describe which properties are sensitive (`password`, `card.number`, anything ending in `token`); the observer rewrites the JSON with those values masked, and can hand selected values to a context object on the way. It reads and writes UTF-8 tokens directly, so a body is never turned into objects or a DOM.
 - **Built for logging:** it never throws, even on cut-off or invalid JSON, and never writes a masked value in clear — a cut-off body gives its masked prefix, closed into valid JSON.
 - **Install:** `dotnet add package DragoAnt.System.Text.Json.Observer` (`net8.0`, `net10.0`; it brings [DragoAnt.Observer.Core](https://www.nuget.org/packages/DragoAnt.Observer.Core), the format-neutral types, and imports the `DragoAnt.Observer` namespace into every C# file — set `<DragoAntObserverImplicitUsing>false</DragoAntObserverImplicitUsing>` to opt out). Builds with any .NET 8+ SDK.
+
+### Requirements
+
+| What | Needed |
+| --- | --- |
+| .NET | 8 or later, with the .NET 8 SDK or later |
 
 ### Quick start
 
