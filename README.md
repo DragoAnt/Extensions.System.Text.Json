@@ -14,6 +14,12 @@ Mask or extract JSON values by property-path rules in a single streaming pass fr
 - **Built for logging:** it never throws, even on cut-off or invalid JSON, and never writes a masked value in clear — a cut-off body gives its masked prefix, closed into valid JSON.
 - **Install:** `dotnet add package DragoAnt.System.Text.Json.Observer` (`net8.0`, `net10.0`; it brings [DragoAnt.Observer.Core](https://www.nuget.org/packages/DragoAnt.Observer.Core), the format-neutral types, and imports the `DragoAnt.Observer` namespace into every C# file — set `<DragoAntObserverImplicitUsing>false</DragoAntObserverImplicitUsing>` to opt out). Builds with any .NET 8+ SDK.
 
+### Requirements
+
+| What | Needed |
+| --- | --- |
+| .NET | 8 or later, with the .NET 8 SDK or later |
+
 ### Quick start
 
 ```csharp
